@@ -2,11 +2,13 @@
 
 A garden-themed Snake game for the browser, built with HTML5 Canvas, CSS and plain JavaScript. It needs no libraries, installation or internet connection.
 
+**[Play the game online](https://rajababu-sharma.github.io/snake-food-collector/)**
+
 ![The game being played](screenshot.png)
 
 ## How to run
 
-Open `index.html` in a modern browser such as Chrome, Edge or Firefox, then press **Play**.
+Play it online using the link above, or download the project and open `index.html` in a modern browser such as Chrome, Edge or Firefox, then press **Play**.
 
 ## How to play
 
