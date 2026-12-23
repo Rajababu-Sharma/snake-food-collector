@@ -1,0 +1,116 @@
+  /* ---------- Page layout: the board is as large as the window allows ---------- */
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    background: #2e4a1b; 
+    color: #fff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    user-select: none; 
+    -webkit-user-select: none;
+  }
+  #app { width: min(96vw, calc(100vh - 90px), 780px); }
+
+  /* ---------- Top bar: apple + score, level, best ---------- */
+  #bar {
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    height: 46px; 
+    padding: 0 16px; 
+    background: #3d6324;
+    border-radius: 12px 12px 0 0; 
+    font-weight: 700; 
+    font-size: 1.25rem;
+  }
+  #bar .item { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+  }
+  #bar small { 
+    font-weight: 600; 
+    font-size: .8rem; 
+    opacity: .8; 
+    letter-spacing: 1px; 
+  }
+  .apple { 
+    width: 18px; 
+    height: 18px; 
+    border-radius: 50%; 
+    background: #e53e3e; 
+    position: relative; 
+  }
+  .apple::after { 
+    content: ""; 
+    position: absolute; 
+    top: -4px; 
+    left: 9px; 
+    width: 5px; 
+    height: 8px; 
+    background: #2f6b1e; 
+    border-radius: 0 6px 0 6px; 
+  }
+
+  /* ---------- Game canvas + overlay ---------- */
+  #wrap { 
+    position: relative; 
+    width: 100%; 
+    aspect-ratio: 1; 
+  }
+
+  canvas { 
+    width: 100%; 
+    height: 100%; 
+    display: block; 
+    border-radius: 0 0 12px 12px; 
+    background: #a8d86b; 
+  }
+  #overlay {
+    position: absolute; 
+    inset: 0; 
+    display: flex; 
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center; 
+    text-align: center;
+    background: rgba(30, 50, 15, .72); 
+    border-radius: 0 0 12px 12px; 
+    padding: 20px;
+  }
+  #overlay.hidden { display: none; }
+  #overlay h2 { margin: 0 0 6px; font-size: clamp(2rem, 7vw, 3.2rem); }
+  #overlay p  { margin: 4px 0; font-size: 1.05rem; line-height: 1.5; }
+  #overlay p:empty { display: none; }
+  button {
+    margin-top: 16px; 
+    padding: 12px 36px; 
+    font-size: 1.15rem; 
+    font-weight: 700;
+    background: #f6c945; 
+    color: #3a2d00; 
+    border: 0; 
+    border-radius: 28px; 
+    cursor: pointer;
+  }
+
+  button:hover { background: #ffd966; }
+  
+  kbd { background: rgba(255,255,255,.2); padding: 1px 7px; border-radius: 4px; font-size: .9rem; }
+
+  /* ---------- Mute button + pause button (pause: touch devices only) ---------- */
+  .controls { display: flex; gap: 6px; }
+  .controls button { margin: 0; padding: 0; width: 40px; height: 36px; font-size: 1rem; border-radius: 10px; }
+  #pauseBtn { display: none; }
+  @media (max-width: 480px) { #bar { padding: 0 10px; font-size: 1.05rem; } }
+
+  /* ---------- On-screen buttons for touch devices ---------- */
+  #pad { display: none; margin-top: 10px; grid-template-columns: repeat(3, 58px); gap: 6px; justify-content: center; }
+  #pad button { margin: 0; padding: 0; height: 52px; font-size: 1.4rem; background: #3d6324; color: #fff; border-radius: 12px; }
+  @media (pointer: coarse) {
+    #pad { display: grid; }
+    #pauseBtn { display: block; }
+  }

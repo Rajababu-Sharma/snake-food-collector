@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  SNAKE AND FOOD COLLECTOR  (Garden theme)
+  A browser-based game built with HTML5 Canvas + vanilla JavaScript.
+  Control the snake, eat apples, avoid walls, rocks and your own tail.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake and Food Collector</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="bar">
+      <div class="item"><span class="apple"></span><span id="score">0</span></div>
+      <div class="item"><small>LEVEL</small><span id="level">1</span></div>
+      <div class="item"><small>BEST</small><span id="high">0</span></div>
+      <div class="controls">
+        <button id="muteBtn" type="button" aria-label="Mute sound">🔊</button>
+        <button id="pauseBtn" type="button" aria-label="Pause or resume">❚❚</button>
+      </div>
+    </div>
+
+    <div id="wrap">
+      <canvas id="game" width="720" height="720"></canvas>
+      <div id="overlay">
+        <h2 id="ovTitle">Snake</h2>
+        <p id="ovText"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to move &nbsp;·&nbsp; <kbd>P</kbd> pause &nbsp;·&nbsp; <kbd>M</kbd> mute</p>
+        <button id="startBtn">Play</button>
+      </div>
+    </div>
+
+    <div id="pad">
+      <span></span><button data-dir="up">▲</button><span></span>
+      <button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
